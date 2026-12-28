@@ -1,0 +1,100 @@
+<section class="page-hero">
+  <div class="page-width page-hero-inner">
+    <div class="page-hero-copy">
+      <p class="eyebrow"><span class="eyebrow-line"></span> Appointment information</p>
+      <h1>Plan a conversation.</h1>
+      <p class="page-summary">
+        This preview helps you see what an appointment request could ask for. It is not connected
+        to a booking service.
+      </p>
+    </div>
+    <span class="page-hero-seal" aria-hidden="true">M</span>
+  </div>
+</section>
+
+<section class="appointment-section page-width">
+  <aside class="booking-notice" role="note">
+    <span class="notice-icon" aria-hidden="true">i</span>
+    <div>
+      <strong>No booking is being taken online yet.</strong>
+      <p>
+        The hospital has not provided verified contact details or a secure submission service.
+        Information entered below stays in this page and is cleared when you submit.
+      </p>
+    </div>
+  </aside>
+
+  <div class="form-layout">
+    <div class="form-intro">
+      <p class="eyebrow"><span class="eyebrow-line"></span> Request preview</p>
+      <h2>A few details<br /><em>to get started.</em></h2>
+      <p>
+        This sample form validates in your browser only. It does not send or store personal
+        information.
+      </p>
+    </div>
+
+    <form class="appointment-form" [formGroup]="appointmentForm" (ngSubmit)="submitPreview()" novalidate>
+      <div class="field-row">
+        <div class="form-field">
+          <label for="patient-name">Your name <span aria-hidden="true">*</span></label>
+          <input id="patient-name" formControlName="name" autocomplete="name" maxlength="100" />
+          <p class="field-error" *ngIf="appointmentForm.controls.name.touched && appointmentForm.controls.name.invalid">
+            Please enter your name.
+          </p>
+        </div>
+        <div class="form-field">
+          <label for="patient-phone">Phone number <span aria-hidden="true">*</span></label>
+          <input
+            id="patient-phone"
+            formControlName="phone"
+            type="tel"
+            inputmode="tel"
+            autocomplete="tel"
+            maxlength="20"
+          />
+          <p class="field-error" *ngIf="appointmentForm.controls.phone.touched && appointmentForm.controls.phone.invalid">
+            Enter a phone number using 7 to 20 digits or common phone symbols.
+          </p>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="form-field">
+          <label for="preferred-date">Preferred date <span aria-hidden="true">*</span></label>
+          <input id="preferred-date" formControlName="preferredDate" type="date" [min]="minDate" />
+          <p class="field-error" *ngIf="appointmentForm.controls.preferredDate.touched && appointmentForm.controls.preferredDate.invalid">
+            Choose today or a future date.
+          </p>
+        </div>
+        <div class="form-field">
+          <label for="preferred-time">Preferred time <span aria-hidden="true">*</span></label>
+          <input id="preferred-time" formControlName="preferredTime" type="time" />
+          <p class="field-error" *ngIf="appointmentForm.controls.preferredTime.touched && appointmentForm.controls.preferredTime.invalid">
+            Choose a preferred time.
+          </p>
+        </div>
+      </div>
+
+      <div class="form-field">
+        <label for="visit-reason">Anything else you would like to share <span class="optional-label">(optional)</span></label>
+        <textarea id="visit-reason" formControlName="reason" rows="3" maxlength="300"></textarea>
+        <p class="field-hint">Please avoid sharing sensitive medical details in this preview form.</p>
+      </div>
+
+      <label class="acknowledgement">
+        <input type="checkbox" formControlName="acknowledgement" />
+        <span>I understand this is only a preview; my information will not be sent or saved.</span>
+      </label>
+      <p class="field-error" *ngIf="appointmentForm.controls.acknowledgement.touched && appointmentForm.controls.acknowledgement.invalid">
+        Please confirm before submitting the preview.
+      </p>
+
+      <button class="button button-primary submit-button" type="submit">
+        Check this preview
+        <span aria-hidden="true">↗</span>
+      </button>
+      <p class="submit-notice" role="status" aria-live="polite" *ngIf="notice">{{ notice }}</p>
+    </form>
+  </div>
+</section>

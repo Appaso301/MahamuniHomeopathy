@@ -1,0 +1,60 @@
+<div class="utility-bar">
+  <div class="utility-inner">
+    <span>Mahamuni Homeopathy Hospital</span>
+    <span class="utility-location">
+      <svg aria-hidden="true" viewBox="0 0 20 20">
+        <path d="M10 18s6-5.2 6-10a6 6 0 1 0-12 0c0 4.8 6 10 6 10Z"></path>
+        <circle cx="10" cy="8" r="2"></circle>
+      </svg>
+      Maharashtra, India
+    </span>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" routerLink="/" aria-label="Mahamuni Homeopathy Hospital home" (click)="closeMenu()">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48">
+          <path d="M24 39c0-9 1-17 9-25M23 31c-1-7-5-12-12-14 0 8 4 13 12 14Zm3-8c1-7 6-11 13-13 0 7-4 12-13 13Z"></path>
+          <path d="M24 39V22"></path>
+        </svg>
+      </span>
+      <span class="brand-wordmark">
+        <span class="brand-name">Mahamuni</span>
+        <span class="brand-subtitle">Homeopathy Hospital</span>
+      </span>
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      [attr.aria-expanded]="menuOpen"
+      aria-controls="primary-navigation"
+      aria-label="Toggle navigation menu"
+      (click)="toggleMenu()"
+    >
+      <span></span><span></span>
+    </button>
+
+    <nav
+      class="primary-navigation"
+      id="primary-navigation"
+      [class.is-open]="menuOpen"
+      aria-label="Main navigation"
+    >
+      <a routerLink="/" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }" (click)="closeMenu()">Home</a>
+      <a routerLink="/about" routerLinkActive="is-active" (click)="closeMenu()">About</a>
+      <a routerLink="/doctors" routerLinkActive="is-active" (click)="closeMenu()">Doctors</a>
+      <a routerLink="/treatments" routerLinkActive="is-active" (click)="closeMenu()">Treatments</a>
+      <a routerLink="/conditions" routerLinkActive="is-active" (click)="closeMenu()">Conditions</a>
+      <a routerLink="/gallery" routerLinkActive="is-active" (click)="closeMenu()">Gallery</a>
+      <a routerLink="/articles" routerLinkActive="is-active" (click)="closeMenu()">Articles</a>
+      <a class="mobile-contact-link" routerLink="/contact" routerLinkActive="is-active" (click)="closeMenu()">Contact</a>
+      <a class="nav-appointment" routerLink="/appointments" (click)="closeMenu()">
+        <span>Appointment</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
+  </div>
+</header>

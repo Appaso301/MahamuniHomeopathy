@@ -1,0 +1,126 @@
+<section class="hero-section">
+  <div class="hero-backdrop" aria-hidden="true">
+    <span class="hero-orb hero-orb-one"></span>
+    <span class="hero-orb hero-orb-two"></span>
+    <span class="hero-ring"></span>
+    <svg class="hero-branch" viewBox="0 0 240 340">
+      <path d="M33 324C123 253 62 166 151 86 178 62 199 39 210 12"></path>
+      <path d="M98 251c-47-8-61-37-61-69 35 4 57 23 61 69Zm19-82c-4-46 19-70 52-83 6 35-9 64-52 83Zm44-70c-2-39 17-60 48-73 4 31-10 55-48 73Z"></path>
+    </svg>
+  </div>
+
+  <div class="hero-content page-width">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-line"></span> Maharashtra, India</p>
+      <h1>Begin with <em>clear information.</em></h1>
+      <p class="hero-intro">
+        Welcome to Mahamuni Homeopathy Hospital. Explore the site, find patient information,
+        and learn what details are available as the hospital profile takes shape.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-primary" routerLink="/appointments">
+          Appointment information
+          <span aria-hidden="true">↗</span>
+        </a>
+        <a class="text-link" routerLink="/about">Discover the hospital</a>
+      </div>
+      <div class="hero-note">
+        <span class="note-dot" aria-hidden="true"></span>
+        Hospital address and contact details are awaiting confirmation.
+      </div>
+    </div>
+
+    <div class="hero-art" aria-label="Decorative botanical illustration">
+      <div class="art-frame">
+        <div class="art-circle art-circle-back"></div>
+        <div class="art-circle art-circle-front"></div>
+        <svg class="art-leaves" viewBox="0 0 380 440" role="img" aria-label="Illustration of a leafy branch">
+          <path class="stem" d="M90 398C156 335 133 261 210 192c49-44 67-91 77-149"></path>
+          <path class="leaf leaf-dark" d="M139 345c-69-8-91-48-85-94 52 10 80 39 85 94Z"></path>
+          <path class="leaf leaf-light" d="M158 294c-8-64 25-101 74-119 8 51-14 91-74 119Z"></path>
+          <path class="leaf leaf-warm" d="M188 232c-53-16-69-54-57-94 42 16 64 43 57 94Z"></path>
+          <path class="leaf leaf-dark" d="M220 183c-3-62 31-95 79-108 5 49-17 85-79 108Z"></path>
+          <path class="leaf leaf-light" d="M249 119c-42-22-51-57-33-91 33 21 47 47 33 91Z"></path>
+          <path class="vein" d="M139 345 74 270m84 24 54-102m-24 40-44-70m76 91 65-74m-36 10-13-54"></path>
+          <circle class="art-sun" cx="287" cy="80" r="43"></circle>
+        </svg>
+        <div class="art-caption">
+          <span class="caption-mark" aria-hidden="true">✳</span>
+          <span><strong>Thoughtful information</strong><small>Grounded in verified details</small></span>
+        </div>
+        <span class="art-index">MH · 01</span>
+      </div>
+      <span class="art-caption-side">MAHAMUNI · MAHARASHTRA</span>
+    </div>
+  </div>
+
+  <div class="hero-bottom page-width">
+    <span class="hero-bottom-label">A place to begin</span>
+    <span class="hero-bottom-rule"></span>
+    <span class="hero-bottom-text">Explore the hospital, the care team and helpful reading.</span>
+  </div>
+</section>
+
+<section class="welcome-section section-space">
+  <div class="page-width welcome-grid">
+    <div class="section-heading">
+      <p class="eyebrow"><span class="eyebrow-line"></span> Welcome</p>
+      <h2>A little more clarity<br /><em>for your next step.</em></h2>
+    </div>
+    <div class="welcome-copy">
+      <p>
+        Finding care starts with clear, trustworthy information. This website brings together
+        hospital updates, practitioner details and patient reading in one place.
+      </p>
+      <p class="muted-copy">
+        Information that has not yet been confirmed is marked as pending. Medical content will
+        be reviewed before it is presented as hospital guidance.
+      </p>
+      <a class="text-link text-link-dark" routerLink="/contact">
+        See contact information
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="explore-section section-space">
+  <div class="page-width">
+    <div class="explore-heading">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> Explore</p>
+        <h2>Start where <em>you are.</em></h2>
+      </div>
+      <p class="explore-intro">Browse the information available today. More verified hospital details will be added over time.</p>
+    </div>
+    <div class="explore-grid">
+      <a class="explore-card" *ngFor="let item of exploreLinks" [routerLink]="item.path">
+        <span class="explore-number">{{ item.number }}</span>
+        <span class="explore-arrow" aria-hidden="true">↗</span>
+        <h3>{{ item.label }}</h3>
+        <p>{{ item.description }}</p>
+        <span class="card-rule"></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="visit-section">
+  <div class="page-width visit-inner">
+    <div>
+      <p class="eyebrow eyebrow-light"><span class="eyebrow-line"></span> Plan a visit</p>
+      <h2>Have a question<br /><em>about appointments?</em></h2>
+    </div>
+    <div class="visit-copy">
+      <p>
+        The appointment form is a preview and is not connected to a booking service.
+        No information entered there is sent or saved.
+      </p>
+      <a class="button button-light" routerLink="/appointments">
+        View appointment information
+        <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+    <span class="visit-decoration" aria-hidden="true">✳</span>
+  </div>
+</section>

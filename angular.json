@@ -60,10 +60,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "mahamuniHomeopathyHospital:build:production"
+              "buildTarget": "mahamuniHomeopathyHospital:build:production"
             },
             "development": {
-              "browserTarget": "mahamuniHomeopathyHospital:build:development"
+              "buildTarget": "mahamuniHomeopathyHospital:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -71,7 +71,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "mahamuniHomeopathyHospital:build"
+            "buildTarget": "mahamuniHomeopathyHospital:build"
           }
         },
         "test": {
@@ -94,5 +94,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "524d9313-d78d-49e4-b76f-2820873faaa4"
   }
 }

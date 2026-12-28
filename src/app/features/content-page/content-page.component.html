@@ -1,0 +1,54 @@
+<ng-container *ngIf="page as currentPage">
+  <section class="page-hero">
+    <div class="page-width page-hero-inner">
+      <div class="page-hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span>{{ currentPage.eyebrow }}</p>
+        <h1>{{ article?.title || currentPage.title }}</h1>
+        <p class="page-summary">{{ article?.summary || currentPage.summary }}</p>
+      </div>
+      <span class="page-hero-seal" aria-hidden="true">M</span>
+    </div>
+  </section>
+
+  <section class="content-section page-width" *ngIf="article as currentArticle; else pageCards">
+    <article class="article-body">
+      <section class="article-section" *ngFor="let section of currentArticle.sections">
+        <h2>{{ section.heading }}</h2>
+        <p *ngFor="let paragraph of section.paragraphs">{{ paragraph }}</p>
+      </section>
+      <p class="medical-note">
+        This general information is not a substitute for individual medical advice.
+      </p>
+      <a class="text-link" routerLink="/articles">← Back to health articles</a>
+    </article>
+  </section>
+
+  <ng-template #pageCards>
+    <section class="content-section page-width">
+      <div class="content-grid" [class.contact-grid]="currentPageKey === 'contact'">
+        <ng-container *ngFor="let card of currentPage.cards">
+          <a class="content-card" *ngIf="card.href; else staticCard" [routerLink]="card.href">
+            <span class="card-status" *ngIf="card.status">{{ card.status }}</span>
+            <span class="card-arrow" aria-hidden="true">↗</span>
+            <h2>{{ card.title }}</h2>
+            <p>{{ card.description }}</p>
+          </a>
+          <ng-template #staticCard>
+            <article class="content-card">
+              <span class="card-status" *ngIf="card.status">{{ card.status }}</span>
+              <h2>{{ card.title }}</h2>
+              <p>{{ card.description }}</p>
+            </article>
+          </ng-template>
+        </ng-container>
+      </div>
+      <aside class="content-disclaimer" *ngIf="currentPageKey === 'treatments' || currentPageKey === 'conditions'">
+        <span class="disclaimer-mark" aria-hidden="true">i</span>
+        <p>
+          This page is informational and is not a diagnosis or treatment recommendation.
+          Please discuss health concerns with a qualified healthcare professional.
+        </p>
+      </aside>
+    </section>
+  </ng-template>
+</ng-container>

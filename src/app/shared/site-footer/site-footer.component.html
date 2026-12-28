@@ -1,0 +1,40 @@
+<footer class="site-footer">
+  <div class="footer-main">
+    <div class="footer-brand">
+      <a class="brand footer-logo" routerLink="/" aria-label="Mahamuni Homeopathy Hospital home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <path d="M24 39c0-9 1-17 9-25M23 31c-1-7-5-12-12-14 0 8 4 13 12 14Zm3-8c1-7 6-11 13-13 0 7-4 12-13 13Z"></path>
+            <path d="M24 39V22"></path>
+          </svg>
+        </span>
+        <span class="brand-wordmark">
+          <span class="brand-name">Mahamuni</span>
+          <span class="brand-subtitle">Homeopathy Hospital</span>
+        </span>
+      </a>
+      <p>Patient information and hospital details, shared with care.</p>
+      <span class="footer-location">{{ profile.location }}</span>
+    </div>
+
+    <div class="footer-links">
+      <h2>Explore</h2>
+      <a routerLink="/about">About the hospital</a>
+      <a routerLink="/doctors">Doctors</a>
+      <a routerLink="/treatments">Treatments</a>
+      <a routerLink="/articles">Health articles</a>
+    </div>
+
+    <div class="footer-links">
+      <h2>Plan a visit</h2>
+      <a routerLink="/appointments">Appointment request</a>
+      <a routerLink="/contact">Contact details</a>
+      <p class="details-pending">Address and phone details to be confirmed.</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© {{ year }} {{ profile.name }}</span>
+    <span>Information on this site is not a substitute for individual medical advice.</span>
+  </div>
+</footer>

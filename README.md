@@ -1,27 +1,32 @@
-# MahamuniHomeopathyHospital
+# Mahamuni Homeopathy Hospital
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.15.
+Responsive, frontend-only website for Mahamuni Homeopathy Hospital in Maharashtra, India. Built with Angular 18. The site uses typed local content; unknown hospital details remain marked as pending rather than being invented.
 
-## Development server
+## Run locally
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+```bash
+npm install
+npm start
+```
 
-## Code scaffolding
+Open `http://localhost:4200/`.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Build and test
 
-## Build
+```bash
+npm run build
+npm test -- --watch=false --browsers=ChromeHeadless
+```
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Production output is written to `dist/mahamuni-homeopathy-hospital`.
 
-## Running unit tests
+## Application structure
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+- `src/app/features/` contains Home, shared informational pages, appointment preview and not-found experiences.
+- `src/app/shared/` contains the responsive site header and footer.
+- `src/app/models/`, `src/app/data/`, and `src/app/services/` define typed content contracts and local content access.
+- `src/app/app-routing.module.ts` defines the page routes.
 
-## Running end-to-end tests
+The appointment form is a client-side preview only. It does not submit or persist entered data. A secure booking integration and verified contact details are required before online booking can be enabled.
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
-
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+Medical content, practitioner details, hospital contact information, approved imagery, search-engine metadata, prerendering and hosting-specific configuration remain subject to their respective review and implementation phases.
