@@ -22,7 +22,12 @@
             "tsConfig": "tsconfig.app.json",
             "assets": [
               "src/favicon.ico",
-              "src/assets"
+              "src/assets",
+              {
+                "glob": "robots.txt",
+                "input": "src/assets",
+                "output": "/"
+              }
             ],
             "styles": [
               "src/styles.css"
@@ -60,10 +65,10 @@
           "builder": "@angular-devkit/build-angular:dev-server",
           "configurations": {
             "production": {
-              "browserTarget": "mahamuniHomeopathyHospital:build:production"
+              "buildTarget": "mahamuniHomeopathyHospital:build:production"
             },
             "development": {
-              "browserTarget": "mahamuniHomeopathyHospital:build:development"
+              "buildTarget": "mahamuniHomeopathyHospital:build:development"
             }
           },
           "defaultConfiguration": "development"
@@ -71,7 +76,7 @@
         "extract-i18n": {
           "builder": "@angular-devkit/build-angular:extract-i18n",
           "options": {
-            "browserTarget": "mahamuniHomeopathyHospital:build"
+            "buildTarget": "mahamuniHomeopathyHospital:build"
           }
         },
         "test": {
@@ -84,7 +89,12 @@
             "tsConfig": "tsconfig.spec.json",
             "assets": [
               "src/favicon.ico",
-              "src/assets"
+              "src/assets",
+              {
+                "glob": "robots.txt",
+                "input": "src/assets",
+                "output": "/"
+              }
             ],
             "styles": [
               "src/styles.css"
@@ -94,5 +104,8 @@
         }
       }
     }
+  },
+  "cli": {
+    "analytics": "524d9313-d78d-49e4-b76f-2820873faaa4"
   }
 }

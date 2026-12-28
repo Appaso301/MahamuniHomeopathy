@@ -1,1 +1,107 @@
-/* You can add global styles to this file, and also import other style files */
+@import "./app/app.component.css";
+@import "./app/shared/site-header/site-header.component.css";
+@import "./app/shared/site-footer/site-footer.component.css";
+@import "./app/features/home/home.component.css";
+@import "./app/features/content-page/content-page.component.css";
+@import "./app/features/appointments/appointment.component.css";
+@import "./app/features/not-found/not-found.component.css";
+
+app-site-header,
+app-site-footer,
+app-home,
+app-content-page,
+app-appointment,
+app-not-found {
+  display: block;
+}
+
+:root {
+  color-scheme: light;
+  --color-forest: #2a5949;
+  --color-forest-deep: #1d4136;
+  --color-sage: #e8efe7;
+  --color-sand: #f2f0e8;
+  --color-sand-light: #f7f5ef;
+  --color-paper: #fbfaf7;
+  --color-ink: #24332e;
+  --color-ink-soft: #52635c;
+  --color-muted: #77847e;
+  --color-line: #dfe4dc;
+  --color-copper: #b47c4a;
+  --font-display: Georgia, "Times New Roman", serif;
+  --font-body: "Segoe UI", Arial, sans-serif;
+  --content-width: 76rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--color-paper);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid rgba(180, 124, 74, 0.72);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #d9e6da;
+  color: var(--color-forest-deep);
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  top: 0.75rem;
+  left: 0.75rem;
+  padding: 0.7rem 1rem;
+  transform: translateY(-180%);
+  background: var(--color-forest-deep);
+  color: white;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

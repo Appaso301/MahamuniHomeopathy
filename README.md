@@ -1,27 +1,42 @@
-# MahamuniHomeopathyHospital
+# Mahamuni Homeopathy Hospital
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 16.2.15.
+Responsive, frontend-only website for Mahamuni Homeopathy Hospital in Maharashtra, India. Built with Angular 18. The site uses typed local content; unknown hospital details remain marked as pending rather than being invented.
 
-## Development server
+## Run locally
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+```bash
+npm install
+npm start
+```
 
-## Code scaffolding
+Open `http://localhost:4200/`.
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Build and test
 
-## Build
+```bash
+npm run build
+npm test -- --watch=false --browsers=ChromeHeadless
+```
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+Production output is written to `dist/mahamuni-homeopathy-hospital`. The build creates `sitemap.xml` and adds its URL to `robots.txt` when `SITE_ORIGIN` is set to the hospital's verified production origin. Without it, the build succeeds but skips sitemap generation; no domain is assumed.
 
-## Running unit tests
+For a local production-style build, set `SITE_ORIGIN` before running `npm run build`. Configure the same variable in Vercel's production build environment. The generated sitemap includes the published static routes and patient-guide slugs; update `scripts/generate-sitemap.mjs` when published routes change.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+The SEO service updates document titles, descriptions, robots directives and canonical URLs on client-side navigation. Canonicals use the configured `SITE_ORIGIN`; local builds fall back to the current browser origin. The JSON-LD organization markup contains only the hospital name and the supplied Maharashtra location.
 
-## Running end-to-end tests
+### Search Console and prerendering
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+After the official domain is configured and deployed, add that domain property in Google Search Console, verify ownership through the method Google provides, and submit `/sitemap.xml`. Do not add a verification token until one has been issued for the hospital's account.
 
-## Further help
+The site is currently a static Angular SPA with Vercel rewrites, not an Angular-prerendered build. Its mostly local, structured content makes prerendering a suitable next SEO improvement, but enabling Angular SSR/prerender tooling was not completed in this phase. Re-evaluate it before deployment if search crawlers need route content in the initial HTML; it should remain a static build and must not introduce a runtime backend.
 
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.io/cli) page.
+## Application structure
+
+- `src/app/features/` contains Home, shared informational pages, appointment preview and not-found experiences.
+- `src/app/shared/` contains the responsive site header and footer.
+- `src/app/models/`, `src/app/data/`, and `src/app/services/` define typed content contracts and local content access.
+- `src/app/app-routing.module.ts` defines the page routes.
+
+The appointment form is a client-side preview only. It does not submit or persist entered data. A secure booking integration and verified contact details are required before online booking can be enabled.
+
+Patient guides are general drafts marked as pending clinical review; they do not make treatment-effect claims. Practitioner details, hospital contact information and approved imagery remain placeholders until verified.
