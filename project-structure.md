@@ -67,7 +67,7 @@ Visual styles are centralized and imported from feature style files to preserve 
 
 The shared shell includes a responsive, keyboard-operable navigation control, skip link, footer and router outlet. Route title metadata is set for the page views.
 
-## Proposed data contracts
+## Implemented data contracts
 
 There is no existing application data model, database, or backend API. These are frontend content/form contracts to guide subsequent implementation; they must not be presented as verified hospital facts.
 
@@ -76,7 +76,7 @@ There is no existing application data model, database, or backend API. These are
 - `Treatment`: `id`, `slug`, `title`, `summary`, `description`.
 - `ConditionInformation`: `id`, `slug`, `name`, `overview`, `disclaimer`.
 - `GalleryItem`: `id`, `imageUrl`, `altText`, `caption`.
-- `HealthArticle`: `id`, `slug`, `title`, `summary`, section headings/paragraphs, optional `reviewedBy` and `publishedAt`.
+- `HealthArticle`: `id`, `slug`, `title`, `summary`, section headings/paragraphs, review status, and optional `reviewedBy` and `publishedAt`. Current patient guides are marked as pending clinical review.
 - `AppointmentRequest`: `name`, `phone`, `preferredDate`, `preferredTime`, optional `reason`. The current preview form does not construct, send, or persist a request; values are cleared after its local validation.
 
 `SiteContentService` currently reads local typed content and can later be replaced or extended by an API-backed source. Appointment submission needs a separate secure integration before the UI can represent a real booking.

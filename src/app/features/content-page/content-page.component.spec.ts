@@ -36,6 +36,19 @@ describe('ContentPageComponent', () => {
     expect(element.textContent).toContain('Address pending');
   });
 
+  it('renders patient information with its review status for a known article slug', () => {
+    routeStub.snapshot.data = { pageKey: 'articleDetail' };
+    routeStub.snapshot.paramMap = convertToParamMap({ slug: 'preparing-for-a-healthcare-consultation' });
+
+    const fixture = TestBed.createComponent(ContentPageComponent);
+    fixture.detectChanges();
+    const element = fixture.nativeElement as HTMLElement;
+
+    expect(element.querySelector('h1')?.textContent).toContain('Preparing for a healthcare consultation');
+    expect(element.textContent).toContain('clinical review pending');
+    expect(element.textContent).toContain('Do not stop or change prescribed medicines');
+  });
+
   it('redirects when an article slug is not present in local content', () => {
     routeStub.snapshot.data = { pageKey: 'articleDetail' };
     routeStub.snapshot.paramMap = convertToParamMap({ slug: 'unknown-article' });

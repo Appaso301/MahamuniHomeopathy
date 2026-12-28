@@ -69,6 +69,7 @@ export interface HealthArticle {
   title: string;
   summary: string;
   sections: { heading: string; paragraphs: string[] }[];
+  reviewStatus?: 'pending' | 'reviewed';
   reviewedBy?: string;
   publishedAt?: string;
 }

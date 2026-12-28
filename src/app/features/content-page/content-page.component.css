@@ -190,6 +190,17 @@ a.content-card:hover {
   margin-inline: auto;
 }
 
+.review-status {
+  display: inline-block;
+  margin: 0 0 1.25rem;
+  padding: 0.42rem 0.65rem;
+  border-radius: 99px;
+  background: var(--color-sage);
+  color: var(--color-forest);
+  font-size: 0.7rem;
+  font-weight: 600;
+}
+
 .article-section + .article-section {
   margin-top: 2.2rem;
 }

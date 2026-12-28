@@ -12,13 +12,14 @@
 
   <section class="content-section page-width" *ngIf="article as currentArticle; else pageCards">
     <article class="article-body">
+      <p class="review-status" *ngIf="currentArticle.reviewStatus === 'pending'">
+        General patient information · clinical review pending
+      </p>
       <section class="article-section" *ngFor="let section of currentArticle.sections">
         <h2>{{ section.heading }}</h2>
         <p *ngFor="let paragraph of section.paragraphs">{{ paragraph }}</p>
       </section>
-      <p class="medical-note">
-        This general information is not a substitute for individual medical advice.
-      </p>
+      <p class="medical-note">This general information is not a diagnosis or a substitute for individual medical advice.</p>
       <a class="text-link" routerLink="/articles">← Back to health articles</a>
     </article>
   </section>
